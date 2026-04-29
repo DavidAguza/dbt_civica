@@ -1,0 +1,163 @@
+version: 2
+
+sources:
+  - name: postgre_db  
+    database: DB17_BRONZE_DB     
+    schema: POSTGRE_DB    
+    
+    tables:
+      - name: USER
+        description: "Usuarios en la BBDD de postgre"
+
+      - name: USERS  # Ajusta este nombre al nombre real de la tabla en tu DB
+        description: "Tabla maestra de usuarios/clientes cargada vía Fivetran."
+        columns:
+          - name: USER_ID
+            description: "Clave primaria del usuario."
+            tests:
+              - unique
+              - not_null
+          - name: EMAIL
+            description: "Correo electrónico de contacto."
+            tests:
+              - not_null
+          - name: TOTAL_ORDERS
+            description: "Número total de pedidos (ojo: viene como Varchar)."
+          - name: ADDRESS_ID
+            description: "FK a la tabla de direcciones."
+          - name: _FIVETRAN_SYNCED
+            description: "Fecha y hora de la última sincronización."
+          - name: CREATED_AT
+            description: "Fecha de la creacion del usuario"
+          - name: FIRST_NAME
+            description: "Nombre del usuario"
+          - name: LAST_NAME
+            description: "Apellido del usuario"
+          - name: PHONE_NUMBER
+            description: "Numero de telefono del cliente"
+          - name: UPDATED_AT
+            description: "Fecha de la ultima actualizacion"
+          - name: _FIVETRAN_DELETED
+            description: "Fecha de cuando se borro el usuario"
+
+      - name: PROMOS 
+        description: "Tabla de códigos promocionales y estados de validez."
+        columns:
+          - name: PROMO_ID
+            description: "Identificador único de la promoción."
+            tests:
+              - unique
+              - not_null
+          - name: DISCOUNT
+            description: "Valor numérico del descuento aplicado."
+          - name: STATUS
+            description: "Estado de la promo (ej. active, inactive)."
+          - name: _FIVETRAN_SYNCED
+            description: "Timestamp de sincronización."
+          - name: _FIVETRAN_DELETED
+            description: "Timestamp de cuando se borro con fivetran"
+
+      - name: PRODUCTS
+        description: "Catálogo de productos, precios y stock actual."
+        columns:
+          - name: PRODUCT_ID
+            description: "PK de la tabla."
+            tests:
+              - unique
+              - not_null
+          - name: NAME
+            description: "Nombre comercial del producto."
+          - name: PRICE
+            description: "Precio unitario (Number)."
+          - name: INVENTORY
+            description: "Stock actual en almacén."
+          - name: _FIVETRAN_SYNCED
+            description: "Última sincronización de Fivetran."
+          - name: _FIVETRAN_DELETED
+            description: "Fecha de cuando borraron por ultima vez con fivetran"
+
+
+      - name: ORDERS
+        description: "Tabla principal de transacciones y logística de pedidos."
+        columns:
+          - name: ORDER_ID
+            description: "Clave primaria del pedido."
+            tests:
+              - unique
+              - not_null
+
+          - name: USER_ID
+            description: "FK: Referencia al usuario que realizó la compra."
+            tests:
+              - not_null
+
+          - name: ADDRESS_ID
+            description: "FK: Referencia a la dirección de envío."
+
+          - name: PROMO_ID
+            description: "FK: Cupón o promoción aplicada al pedido."
+
+          - name: TRACKING_ID
+            description: "Identificador de seguimiento del paquete."
+
+          # --- Estado y Logística ---
+          - name: STATUS
+            description: "Estado actual del flujo del pedido (ej. 'shipped', 'delivered')."
+
+          - name: SHIPPING_SERVICE
+            description: "Proveedor logístico encargado del transporte."
+
+          # --- Métricas Financieras (Numbers) ---
+          - name: ORDER_COST
+            description: "Suma de los precios base de los productos."
+
+          - name: SHIPPING_COST
+            description: "Coste asociado al envío físico."
+
+          - name: ORDER_TOTAL
+            description: "Monto final facturado al cliente."
+
+          # --- Fechas y Tiempos (Timestamps) ---
+          - name: CREATED_AT
+            description: "Timestamp de creación del pedido en el sistema."
+
+          - name: ESTIMATED_DELIVERY_AT
+            description: "Fecha prometida de entrega al cliente."
+
+          - name: DELIVERED_AT
+            description: "Fecha y hora real en la que se entregó el paquete."
+
+          # --- Auditoría Fivetran ---
+          - name: _FIVETRAN_DELETED
+            description: "Indicador de si el registro fue borrado en origen."
+
+          - name: _FIVETRAN_SYNCED
+            description: "Fecha de la última sincronización de datos a Bronze."
+  
+      - name: ORDER_ITEMS  # Ajusta el nombre si en tu DB se llama distinto
+        description: "Tabla de desglose de productos por cada pedido."
+        columns:
+          - name: ORDER_ID
+            description: "FK: Referencia al pedido principal."
+            tests:
+              - not_null
+
+          - name: PRODUCT_ID
+            description: "FK: Referencia al producto comprado."
+            tests:
+              - not_null
+
+          - name: QUANTITY
+            description: "Cantidad de unidades del producto en este pedido."
+            tests:
+              - not_null
+
+          - name: _FIVETRAN_DELETED
+            description: "Indica si la línea de detalle fue eliminada."
+
+          - name: _FIVETRAN_SYNCED
+            description: "Fecha de sincronización de Fivetran."  
+
+
+
+    

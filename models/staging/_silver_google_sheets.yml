@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    description: "Datos provenientes de Google Sheets vía Fivetran"
+    database: DB17_BRONZE_DB
+    schema: GOOGLE_SHEETS
+    
+    tables:
+      - name: GOOGLE_SHEETS_BUDGET
+        description: "Tabla de presupuestos mensuales"
+        columns:
+          - name: PRODUCT_ID
+            description: "Identificador único del producto"
+            tests:
+              - not_null
+          - name: QUANTITY
+            description: "Cantidad presupuestada"
+          - name: _FIVETRAN_SYNCED
+            description: "Timestamp de la carga por Fivetran"
+          - name: _ROW
+            description: "Número de fila original en el sheet"
+          - name: MONTH
+            description: "Fecha en la que se produce el identificador"

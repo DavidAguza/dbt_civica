@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+
+  - name: USERS                    # name of the source 
+    schema: GOOGLE_SHEETS          # name of the schema
+    database: DB17_SILVER_DB       # this is the name of our database
+
+    tables:
+      - name: USERS
+        columns:
+          - name: Nombre
+          - name: DNI
+          - name: email
+          - name: fecha_alta_sistema

@@ -1,10 +1,10 @@
 {{ 
-    config(materialized='table') 
+    config(materialized='view') 
 
 }}
 
 WITH src_budget AS (
-    SELECT * FROM {{ source('google_sheets','google_sheets_budget') }}
+    SELECT * FROM {{ source('google_sheets','GOOGLE_SHEETS_BUDGET') }}
 ),
 
 renamed_casted AS (

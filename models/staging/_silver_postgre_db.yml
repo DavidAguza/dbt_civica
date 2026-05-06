@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: postgre_db  
-    database: DB17_BRONZE_DB     
+    database: DB17_SILVER_DB     
     schema: POSTGRE_DB    
     
     tables:
